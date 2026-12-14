@@ -1,0 +1,58 @@
+﻿# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Android
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+.externalNativeBuild/
+captures/
+*.jks
+*.keystore
+
+# Kotlin
+.kotlin/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# JavaScript / TypeScript
+node_modules/
+dist/
+coverage/
+.pnpm-store/
+
+# VS Code local configuration
+.vscode/
+
+# Logs
+*.log
+
+# Private or generated data
+data/private/
+data/raw-local/
+data/generated/
+
+# Test reports
+test-results/
+playwright-report/
