@@ -56,3 +56,14 @@ data/generated/
 # Test reports
 test-results/
 playwright-report/
+
+# CRUZA local secrets
+.env
+.env.*
+!.env.example
+# Python development
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+*.egg-info/

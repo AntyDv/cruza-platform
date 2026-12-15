@@ -1,0 +1,77 @@
+{
+  "scenario_id": "REEMPLAZAR_ID",
+  "description": "Plantilla. No ejecutar hasta completar y aprobar todos los parametros.",
+  "geography": "REEMPLAZAR_AMBITO",
+  "data_class": "SIMULATED",
+  "seed": 20261215,
+  "period": {
+    "start_date": "2026-12-15",
+    "days": 2
+  },
+  "demand": {
+    "total_quantity": {
+      "value": null,
+      "unit": "t",
+      "evidence": {
+        "origin_type": "HYPOTHESIS",
+        "origin_ref": "",
+        "approval_ref": "",
+        "justification": "REEMPLAZAR: justificar el total del escenario y su alcance.",
+        "owner": "REEMPLAZAR_RESPONSABLE",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": "",
+        "sensitivity": {
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    "temporal_weights": [
+      {
+        "day_index": 0,
+        "weight": null,
+        "evidence": {
+          "origin_type": "HYPOTHESIS",
+          "approval_ref": "",
+          "justification": "REEMPLAZAR: justificar la distribucion temporal.",
+          "owner": "REEMPLAZAR_RESPONSABLE",
+          "approved": false,
+          "approved_by": "",
+          "approved_at": "",
+          "sensitivity": {"min": null, "max": null}
+        }
+      },
+      {
+        "day_index": 1,
+        "weight": null,
+        "evidence": {
+          "origin_type": "HYPOTHESIS",
+          "approval_ref": "",
+          "justification": "REEMPLAZAR: justificar la distribucion temporal.",
+          "owner": "REEMPLAZAR_RESPONSABLE",
+          "approved": false,
+          "approved_by": "",
+          "approved_at": "",
+          "sensitivity": {"min": null, "max": null}
+        }
+      }
+    ],
+    "spatial_weights": [
+      {
+        "unit_id": "REEMPLAZAR_UNIDAD_1",
+        "weight": null,
+        "evidence": {
+          "origin_type": "HYPOTHESIS",
+          "approval_ref": "",
+          "justification": "REEMPLAZAR: justificar la asignacion espacial. No usar reparto arbitrario.",
+          "owner": "REEMPLAZAR_RESPONSABLE",
+          "approved": false,
+          "approved_by": "",
+          "approved_at": "",
+          "sensitivity": {"min": null, "max": null}
+        }
+      }
+    ]
+  }
+}

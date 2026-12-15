@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRUZA | Plataforma operativa</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111d2d;--panel2:#0d1726;--line:#263951;--muted:#91a4bf;--text:#edf4ff;--cyan:#55d6d0;--blue:#779cff;--amber:#f2bd69;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#17304b 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}.wrap{max-width:1500px;margin:auto;padding:25px 30px 45px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}.brand{display:flex;gap:13px;align-items:center}.mark{width:43px;height:43px;border:1px solid #42627b;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:20px;background:#11283a}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);font-weight:800}.brand h1{font-size:21px;letter-spacing:.12em;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.topright{display:flex;gap:9px;align-items:center}.pill,.btn{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#111d2d;color:var(--text);font-size:12px}.btn{cursor:pointer}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#12383d;border-color:#28666b;color:#cffffc}.btn:disabled{opacity:.45;cursor:wait}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.hero h2{font-size:clamp(27px,4vw,42px);line-height:1.1;letter-spacing:-.04em;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:760px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel,.module{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#121f32,#0d1726)}.stat{padding:16px 18px}.stat small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em}.stat strong{display:block;font-size:26px;margin-top:5px}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.9fr);gap:16px}.panel{padding:19px;margin-bottom:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h3{font-size:14px;margin:0}.sub{color:var(--muted);font-size:11px}.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.module{padding:13px;background:#0b1625}.moduletop{display:flex;justify-content:space-between;gap:8px}.module h4{font-size:12px;margin:0}.state{font-size:9px;color:var(--amber);font-weight:800}.module p{font-size:11px;color:var(--muted);margin:8px 0 0}.policyrow{padding:9px 0;border-bottom:1px solid var(--line)}.policyrow:last-child{border:0}.policyrow b{font-size:11px;color:var(--cyan)}.policyrow p{font-size:11px;color:var(--muted);margin:2px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#0c1726;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--muted);font-size:11px;cursor:pointer}.tab.active{color:var(--cyan);border-color:#36747b;background:#102a35}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:11px;color:#b7c7dc}.field input[type=file]{width:100%;padding:9px;border:1px dashed #3a526e;border-radius:8px;background:#0a1422;color:var(--muted)}.field textarea{width:100%;min-height:155px;resize:vertical;background:#091321;border:1px solid var(--line);border-radius:8px;color:#dceaff;padding:11px;font:11px/1.5 Consolas,monospace}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.notice{font-size:11px;color:var(--muted);padding:10px 12px;background:#0b1726;border:1px solid var(--line);border-radius:8px;margin:10px 0}.notice.warn{border-color:#725a35;color:#f3d6a2}.result{display:none;margin-top:12px;padding:13px;border:1px solid #28666b;border-radius:9px;background:#0c252b;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.55 Consolas,monospace;max-height:360px;overflow:auto}.result.error{border-color:#854b4b;background:#291619;color:#ffd0d0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}td{color:#d8e4f6}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.footer{margin-top:18px;color:#71839d;font-size:10px;display:flex;justify-content:space-between;gap:12px}.hidden{display:none!important}@media(max-width:960px){.layout{grid-template-columns:1fr}}@media(max-width:650px){.wrap{padding:17px 13px}.top,.hero{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:1fr}.topright{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="mark">C</div><div><div class="eyebrow">PLATAFORMA DE GESTIÓN</div><h1>CRUZA</h1><p>Centro de operaciones · Ayacucho</p></div></div><div class="topright"><span class="pill" id="apiState">Conectando API…</span><button class="btn" id="refresh">↻ Actualizar</button></div></header>
+<section class="hero"><div><div class="eyebrow">OPERACIÓN / SIMULACIÓN / OPTIMIZACIÓN</div><h2>De los datos a la decisión.</h2><p>Ejecuta escenarios, compara rutas y consulta los resultados de los motores de CRUZA desde una sola interfaz.</p></div></section>
+<section class="stats"><div class="stat"><small>Motores instalados</small><strong id="moduleCount">—</strong></div><div class="stat"><small>Artefactos detectados</small><strong id="runCount">—</strong></div><div class="stat"><small>Última evaluación</small><strong id="lastEval">—</strong></div><div class="stat"><small>Estado API</small><strong id="apiMetric">—</strong></div></section>
+<div class="layout">
+<div>
+<section class="panel"><div class="panelhead"><h3>Ejecutar motores</h3><span class="sub">Entradas JSON · contratos existentes</span></div>
+<div class="tabs"><button class="tab active" data-tab="evaluation">Evaluación integral</button><button class="tab" data-tab="optimizer">Optimizar rutas</button><button class="tab" data-tab="simops">Simular operación</button></div>
+<div id="tab-evaluation">
+<div class="notice warn">EVAL requiere dos configuraciones compatibles: OPTIMIZER y SIM OPS. Ambas deben usar los mismos vehículos, paradas, demanda y tramos dirigidos. La ejecución es SIMULATED.</div>
+<div class="field"><label>Configuración OPTIMIZER (.json)</label><input type="file" id="evalOptimizer" accept=".json,application/json"></div>
+<div class="field"><label>Configuración SIM OPS (.json)</label><input type="file" id="evalOps" accept=".json,application/json"></div>
+<button class="btn primary" id="runEval">Ejecutar evaluación completa</button>
+</div>
+<div id="tab-optimizer" class="hidden">
+<div class="field"><label>Configuración OPTIMIZER (.json)</label><input type="file" id="optimizerFile" accept=".json,application/json"></div>
+<button class="btn primary" id="runOptimizer">Ejecutar optimización</button>
+</div>
+<div id="tab-simops" class="hidden">
+<div class="field"><label>Configuración SIM OPS (.json)</label><input type="file" id="simopsFile" accept=".json,application/json"></div>
+<button class="btn primary" id="runSimops">Ejecutar simulación</button>
+</div>
+<div class="result" id="executionResult"></div>
+</section>
+<section class="panel"><div class="panelhead"><h3>Historial de ejecuciones</h3><span class="sub">Artefactos registrados en el proyecto</span></div><div class="tablewrap"><table><thead><tr><th>Artefacto</th><th>Estado</th><th>Clase</th><th>Fecha UTC</th></tr></thead><tbody id="runRows"><tr><td colspan="4" class="sub">Cargando…</td></tr></tbody></table></div></section>
+</div>
+<div>
+<section class="panel"><div class="panelhead"><h3>Motores CRUZA</h3><span class="sub">Instalación detectada</span></div><div class="modules" id="modules"><div class="sub">Cargando módulos…</div></div></section>
+<section class="panel"><div class="panelhead"><h3>Política y procedencia</h3><span class="sub">Clases de datos</span></div>
+<div class="policyrow"><b>SIMULATED</b><p>Escenarios de laboratorio; no son mediciones municipales.</p></div>
+<div class="policyrow"><b>OBSERVED</b><p>Registros observados de campo.</p></div>
+<div class="policyrow"><b>DERIVED</b><p>Indicadores calculados desde fuentes identificadas.</p></div>
+<div class="policyrow"><b>OFFICIAL_ESTIMATED</b><p>Estadísticas o estimaciones oficiales.</p></div>
+<div class="notice">No se presenta una mejora simulada como ahorro real ni como validación municipal.</div>
+</section>
+<section class="panel"><div class="panelhead"><h3>Accesos técnicos</h3></div><div class="row"><a href="/docs" target="_blank">Swagger API ↗</a><span class="sub">·</span><a href="/api/v1/platform/summary" target="_blank">Resumen JSON ↗</a><span class="sub">·</span><a href="/api/v1/platform/runs" target="_blank">Historial JSON ↗</a></div></section>
+</div>
+</div>
+<footer class="footer"><span>CRUZA · Plataforma de apoyo a la planificación de residuos sólidos.</span><span>Laboratorio técnico · V1</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function showResult(data,isError=false){const el=$("executionResult");el.style.display="block";el.classList.toggle("error",isError);el.textContent=typeof data==="string"?data:JSON.stringify(data,null,2);}
+async function readJson(inputId){const file=$(inputId).files[0];if(!file)throw new Error("Selecciona el archivo JSON requerido.");const raw=await file.text();let value;try{value=JSON.parse(raw)}catch(e){throw new Error(file.name+": JSON inválido: "+e.message)}if(!value||Array.isArray(value)||typeof value!=="object")throw new Error(file.name+": se esperaba un objeto JSON.");return value;}
+async function post(path,body,button){button.disabled=true;button.textContent="Ejecutando…";try{const res=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await res.json();if(!res.ok)throw new Error(data.detail||"La API devolvió HTTP "+res.status);showResult(data);await loadAll();}catch(e){showResult(e.message,true)}finally{button.disabled=false;button.textContent=button.dataset.label;}}
+$("runEval").dataset.label=$("runEval").textContent;
+$("runOptimizer").dataset.label=$("runOptimizer").textContent;
+$("runSimops").dataset.label=$("runSimops").textContent;
+$("runEval").addEventListener("click",async()=>{try{const a=await readJson("evalOptimizer"),b=await readJson("evalOps");await post("/api/v1/platform/execute/evaluation",{optimizer_config:a,ops_config:b},$("runEval"))}catch(e){showResult(e.message,true)}});
+$("runOptimizer").addEventListener("click",async()=>{try{const c=await readJson("optimizerFile");await post("/api/v1/platform/execute/optimizer",{config:c},$("runOptimizer"))}catch(e){showResult(e.message,true)}});
+$("runSimops").addEventListener("click",async()=>{try{const c=await readJson("simopsFile");await post("/api/v1/platform/execute/sim-ops",{config:c},$("runSimops"))}catch(e){showResult(e.message,true)}});
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));["evaluation","optimizer","simops"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==btn.dataset.tab));$("executionResult").style.display="none"}));
+async function loadAll(){try{const [s,r]=await Promise.all([fetch("/api/v1/platform/summary",{cache:"no-store"}),fetch("/api/v1/platform/runs",{cache:"no-store"})]);if(!s.ok||!r.ok)throw new Error("API no disponible");const summary=await s.json(),runs=await r.json();$("apiState").textContent="API conectada";$("apiMetric").textContent="ONLINE";$("moduleCount").textContent=summary.module_count;$("runCount").textContent=runs.count;const last=runs.items.find(x=>x.artifact_type==="evaluation_report.json");$("lastEval").textContent=last?new Date(last.modified_at).toLocaleDateString("es-PE"):"—";$("modules").innerHTML=summary.modules.map(m=>`<div class="module"><div class="moduletop"><h4>${esc(m.module)}</h4><span class="state">${esc(m.status)}</span></div><p>${esc(m.detail)}</p></div>`).join("");$("runRows").innerHTML=runs.items.length?runs.items.slice(0,30).map(x=>`<tr><td><a href="/api/v1/platform/artifact?path=${encodeURIComponent(x.artifact)}">${esc(x.artifact.split("/").slice(-2).join("/"))} ↗</a></td><td>${esc(x.status)}</td><td>${esc(x.data_class)}</td><td>${esc(new Date(x.modified_at).toLocaleString("es-PE"))}</td></tr>`).join(""):`<tr><td colspan="4" class="sub">Aún no hay ejecuciones registradas.</td></tr>`}catch(e){$("apiState").textContent="API desconectada";$("apiMetric").textContent="OFFLINE";$("apiState").style.color="#ff8585";$("runRows").innerHTML=`<tr><td colspan="4" class="sub">${esc(e.message)}</td></tr>`}}
+$("refresh").addEventListener("click",loadAll);loadAll();
+</script></body></html>

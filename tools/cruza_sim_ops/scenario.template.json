@@ -1,0 +1,159 @@
+{
+  "scenario_id": "REEMPLAZAR_ID",
+  "description": "Plantilla invalida hasta completar parametros y evidencias aprobadas.",
+  "data_class": "SIMULATED",
+  "seed": 20261215,
+  "simulation": {
+    "max_time_minutes": 1440
+  },
+  "vehicles": [
+    {
+      "vehicle_id": "VEHICULO_01",
+      "capacity_t": null,
+      "start_location_id": "BASE_01",
+      "disposal_facility_id": "PLANTA_01",
+      "shift_minutes": 480,
+      "evidence": {
+        "origin_type": "SOURCE",
+        "origin_ref": "",
+        "justification": "REEMPLAZAR: fuente de capacidad y turno del vehiculo.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    }
+  ],
+  "facilities": [
+    {
+      "facility_id": "PLANTA_01",
+      "location_id": "PLANTA_01",
+      "unload_minutes": null,
+      "unloading_bays": 1,
+      "evidence": {
+        "origin_type": "HYPOTHESIS",
+        "approval_ref": "",
+        "justification": "REEMPLAZAR: sustentar tiempo y capacidad de descarga.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    }
+  ],
+  "stops": [
+    {
+      "stop_id": "PARADA_01",
+      "location_id": "PARADA_01",
+      "demand_t": null,
+      "service_minutes": null,
+      "evidence": {
+        "origin_type": "HYPOTHESIS",
+        "approval_ref": "",
+        "justification": "REEMPLAZAR: procedencia de demanda y tiempo de servicio.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    }
+  ],
+  "routes": [
+    {
+      "vehicle_id": "VEHICULO_01",
+      "stop_ids": ["PARADA_01"]
+    }
+  ],
+  "travel_times": [
+    {
+      "from_location_id": "BASE_01",
+      "to_location_id": "PARADA_01",
+      "travel_minutes": null,
+      "distance_km": null,
+      "evidence": {
+        "origin_type": "SOURCE",
+        "origin_ref": "",
+        "justification": "REEMPLAZAR: tramo calculado desde la red vial.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    },
+    {
+      "from_location_id": "PARADA_01",
+      "to_location_id": "PLANTA_01",
+      "travel_minutes": null,
+      "distance_km": null,
+      "evidence": {
+        "origin_type": "SOURCE",
+        "origin_ref": "",
+        "justification": "REEMPLAZAR: tramo calculado desde la red vial.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    },
+    {
+      "from_location_id": "PLANTA_01",
+      "to_location_id": "PARADA_01",
+      "travel_minutes": null,
+      "distance_km": null,
+      "evidence": {
+        "origin_type": "SOURCE",
+        "origin_ref": "",
+        "justification": "REEMPLAZAR: tramo calculado desde la red vial.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    },
+    {
+      "from_location_id": "PLANTA_01",
+      "to_location_id": "BASE_01",
+      "travel_minutes": null,
+      "distance_km": null,
+      "evidence": {
+        "origin_type": "SOURCE",
+        "origin_ref": "",
+        "justification": "REEMPLAZAR: tramo calculado desde la red vial.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    },
+    {
+      "from_location_id": "PARADA_01",
+      "to_location_id": "BASE_01",
+      "travel_minutes": null,
+      "distance_km": null,
+      "evidence": {
+        "origin_type": "SOURCE",
+        "origin_ref": "",
+        "justification": "REEMPLAZAR: tramo calculado desde la red vial.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    },
+    {
+      "from_location_id": "BASE_01",
+      "to_location_id": "PLANTA_01",
+      "travel_minutes": null,
+      "distance_km": null,
+      "evidence": {
+        "origin_type": "SOURCE",
+        "origin_ref": "",
+        "justification": "REEMPLAZAR: tramo calculado desde la red vial.",
+        "owner": "REEMPLAZAR",
+        "approved": false,
+        "approved_by": "",
+        "approved_at": ""
+      }
+    }
+  ]
+}

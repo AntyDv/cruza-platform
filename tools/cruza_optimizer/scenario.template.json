@@ -1,0 +1,9 @@
+{
+  "scenario_id": "REEMPLAZAR_ID",
+  "description": "Plantilla incompleta. No representa una operacion municipal real.",
+  "data_class": "SIMULATED",
+  "solver": { "time_limit_seconds": 5 },
+  "vehicles": [],
+  "stops": [],
+  "travel_times": []
+}
