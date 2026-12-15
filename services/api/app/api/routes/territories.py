@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.access import staff
 from app.core.database import get_db
 from app.models.tenant import Tenant
 from app.schemas.territory import TerritoryCreate, TerritoryRead
@@ -15,8 +15,9 @@ async def list_territories(
     q: str | None = None,
     limit: int = Query(default=50, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
+    user=Depends(staff),
 ):
-    stmt = select(Tenant)
+    stmt = select(Tenant).where(Tenant.id == user.tenant_id)
 
     if q and q.strip():
         stmt = stmt.where(Tenant.name.ilike(f"%{q.strip()}%"))
@@ -31,9 +32,10 @@ async def list_territories(
 async def get_territory(
     ubigeo: str,
     db: AsyncSession = Depends(get_db),
+    user=Depends(staff),
 ):
     territory = await db.scalar(
-        select(Tenant).where(Tenant.ubigeo == ubigeo)
+        select(Tenant).where(Tenant.ubigeo == ubigeo, Tenant.id == user.tenant_id)
     )
 
     if territory is None:
@@ -53,33 +55,7 @@ async def get_territory(
 async def create_territory(
     payload: TerritoryCreate,
     db: AsyncSession = Depends(get_db),
+    user=Depends(staff),
 ):
-    if not payload.name.strip():
-        raise HTTPException(422, "Territory name cannot be empty")
-
-    existing = await db.scalar(
-        select(Tenant.id).where(Tenant.ubigeo == payload.ubigeo)
-    )
-
-    if existing is not None:
-        raise HTTPException(409, "UBIGEO already registered")
-
-    territory = Tenant(
-        name=payload.name.strip(),
-        ubigeo=payload.ubigeo,
-        config_json=payload.config_json,
-    )
-
-    db.add(territory)
-
-    try:
-        await db.commit()
-    except IntegrityError as exc:
-        await db.rollback()
-        raise HTTPException(
-            status_code=409,
-            detail="Territory already registered",
-        ) from exc
-
-    await db.refresh(territory)
-    return territory
+    # Municipal users cannot provision another municipality. Use the local bootstrap.
+    raise HTTPException(403, "El alta municipal requiere aprovisionamiento local")

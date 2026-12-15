@@ -8,3 +8,7 @@ httpx>=0.28,<1.0
 
 SQLAlchemy[asyncio]>=2.0,<3.0
 GeoAlchemy2>=0.17,<1.0
+pwdlib[argon2]>=0.2,<1.0
+PyJWT>=2.10,<3.0
+-r ../../tools/cruza_optimizer/requirements.txt
+-r ../../tools/cruza_sim_ops/requirements.txt

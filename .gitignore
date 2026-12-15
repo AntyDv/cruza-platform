@@ -1,4 +1,4 @@
-﻿# Operating System
+# Operating System
 .DS_Store
 Thumbs.db
 Desktop.ini
@@ -67,3 +67,33 @@ playwright-report/
 **/.pytest_cache/
 *.py[cod]
 *.egg-info/
+# Local archives, imports and QA outputs
+/.cruza_work/
+/tools/frontend_skills/
+/data/*
+!/data/fixtures/
+!/data/simulated/
+/data/simulated/*
+!/data/simulated/.gitkeep
+*.bak
+*.zip
+*.rar
+-Pattern
+/SIM_OPS_ERRORS.txt
+# Local Vite starter samples, unused by the CRUZA clients
+/apps/*/public/favicon.svg
+/apps/*/public/icons.svg
+/apps/*/src/assets/hero.png
+/apps/*/src/assets/react.svg
+/apps/*/src/assets/vite.svg
+# Files recreated by cap sync and vendor example tests
+/apps/operator-android/android/capacitor.settings.gradle
+/apps/operator-android/android/app/capacitor.build.gradle
+/apps/operator-android/android/app/src/*/java/com/getcapacitor/myapp/Example*Test.java
+*.keystore
+*.jks
+*.p12
+*.pem
+*.apk
+*.aab
+google-services.json

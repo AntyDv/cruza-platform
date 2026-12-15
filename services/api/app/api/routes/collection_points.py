@@ -1,4 +1,5 @@
 import json
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
@@ -6,9 +7,9 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.models.collection_point import CollectionPoint
 from app.models.sector import Sector
 from app.models.tenant import Tenant
-from app.models.collection_point import CollectionPoint
 from app.schemas.collection_point import (
     CollectionPointCreate,
     CollectionPointRead,
@@ -36,16 +37,15 @@ async def get_sector(db, ubigeo, sector_id):
     return sector
 
 
-async def serialize_point(db, point_id):
-    result = await db.execute(
-        select(
-            CollectionPoint,
-            func.ST_AsGeoJSON(CollectionPoint.location),
-            func.ST_AsGeoJSON(CollectionPoint.catchment_geom),
-        ).where(CollectionPoint.id == point_id)
+def point_query():
+    return select(
+        CollectionPoint,
+        func.ST_AsGeoJSON(CollectionPoint.location),
+        func.ST_AsGeoJSON(CollectionPoint.catchment_geom),
     )
 
-    row = result.one()
+
+def serialize_point(row):
     point, location_json, catchment_json = row
 
     return CollectionPointRead(
@@ -54,9 +54,7 @@ async def serialize_point(db, point_id):
         sector_id=point.sector_id,
         node_type=point.node_type,
         location=json.loads(location_json),
-        catchment_geom=(
-            json.loads(catchment_json) if catchment_json else None
-        ),
+        catchment_geom=(json.loads(catchment_json) if catchment_json else None),
         base_kg=point.base_kg,
         container_capacity_kg=point.container_capacity_kg,
         service_days=point.service_days,
@@ -69,23 +67,20 @@ async def serialize_point(db, point_id):
 @router.get("", response_model=list[CollectionPointRead])
 async def list_collection_points(
     ubigeo: str,
-    sector_id: str,
+    sector_id: UUID,
     db: AsyncSession = Depends(get_db),
 ):
     sector = await get_sector(db, ubigeo, sector_id)
 
-    result = await db.scalars(
-        select(CollectionPoint)
-        .where(CollectionPoint.sector_id == sector.id)
+    result = await db.execute(
+        point_query()
+        .where(
+            CollectionPoint.tenant_id == sector.tenant_id,
+            CollectionPoint.sector_id == sector.id,
+        )
         .order_by(CollectionPoint.id)
     )
-
-    points = result.all()
-
-    return [
-        await serialize_point(db, point.id)
-        for point in points
-    ]
+    return [serialize_point(row) for row in result]
 
 
 @router.post(
@@ -95,32 +90,28 @@ async def list_collection_points(
 )
 async def create_collection_point(
     ubigeo: str,
-    sector_id: str,
+    sector_id: UUID,
     payload: CollectionPointCreate,
     db: AsyncSession = Depends(get_db),
 ):
     sector = await get_sector(db, ubigeo, sector_id)
 
     location_expression = func.ST_SetSRID(
-        func.ST_GeomFromGeoJSON(
-            json.dumps(payload.location)
-        ),
+        func.ST_GeomFromGeoJSON(json.dumps(payload.location)),
         4326,
     )
 
+    if not await db.scalar(select(func.ST_Covers(sector.geom, location_expression))):
+        raise HTTPException(422, "El punto debe estar dentro del sector")
     catchment_expression = None
 
     if payload.catchment_geom is not None:
         catchment_expression = func.ST_SetSRID(
-            func.ST_GeomFromGeoJSON(
-                json.dumps(payload.catchment_geom)
-            ),
+            func.ST_GeomFromGeoJSON(json.dumps(payload.catchment_geom)),
             4326,
         )
 
-        valid = await db.scalar(
-            select(func.ST_IsValid(catchment_expression))
-        )
+        valid = await db.scalar(select(func.ST_IsValid(catchment_expression)))
 
         if not valid:
             raise HTTPException(422, "Invalid catchment geometry")
@@ -148,8 +139,7 @@ async def create_collection_point(
         raise HTTPException(409, "Collection point conflict") from exc
     except SQLAlchemyError as exc:
         await db.rollback()
-        raise HTTPException(
-            500, "Could not save collection point"
-        ) from exc
+        raise HTTPException(500, "Could not save collection point") from exc
 
-    return await serialize_point(db, point.id)
+    row = await db.execute(point_query().where(CollectionPoint.id == point.id))
+    return serialize_point(row.one())

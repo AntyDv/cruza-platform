@@ -5,8 +5,14 @@ import json
 import sys
 from pathlib import Path
 
-from contracts import validate_scenario, ScenarioValidationError, GENERATOR_VERSION
-from engine import run_simulation
+if __package__:
+    from .contracts import validate_scenario, ScenarioValidationError, GENERATOR_VERSION
+else:
+    from contracts import validate_scenario, ScenarioValidationError, GENERATOR_VERSION
+if __package__:
+    from .engine import run_simulation
+else:
+    from engine import run_simulation
 
 
 def main() -> int:

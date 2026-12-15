@@ -6,10 +6,10 @@ from decimal import Decimal
 from pathlib import Path
 
 MODULE_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(MODULE_ROOT))
+sys.path.insert(0, str(MODULE_ROOT.parents[1]))
 
-from contracts import validate_scenario, ScenarioValidationError
-from engine import run_simulation
+from tools.cruza_sim_ops.contracts import validate_scenario, ScenarioValidationError
+from tools.cruza_sim_ops.engine import run_simulation
 
 
 def evidence():

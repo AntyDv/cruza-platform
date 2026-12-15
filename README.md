@@ -1,4 +1,4 @@
-﻿# CRUZA
+# CRUZA
 
 **Plataforma de inteligencia operativa y comunicación ciudadana para la recolección municipal de residuos.**
 
@@ -23,7 +23,7 @@ CRUZA busca reducir este problema mediante información oportuna.
 ## 3. Plataformas
 
 ### Operator Android
-Aplicación Android nativa para:
+Aplicación React y Capacitor para Android que permite
 - Seguimiento GPS del vehículo durante el turno autorizado.
 - Inicio y finalización de jornada.
 - Confirmación sencilla de sectores atendidos.
@@ -33,7 +33,7 @@ Aplicación Android nativa para:
 Plataforma vecinal para:
 - Consultar el sector.
 - Conocer la ventana estimada de llegada.
-- Recibir avisos progresivos.
+- Consultar avisos publicados por el municipio.
 - Utilizar GPS únicamente bajo demanda.
 - Consultar sin registro obligatorio.
 
@@ -46,14 +46,7 @@ Panel municipal para:
 
 ## 4. Inteligencia del sistema
 
-### Motor predictivo
-Estima ventanas de llegada de los vehículos por sector.
-
-### Motor prescriptivo
-Determina cuándo conviene informar al vecino y cuándo debe abstenerse de enviar una notificación por falta de confianza.
-
-### Aprendizaje
-Compara predicciones con eventos observados y permite evaluar futuras mejoras.
+El laboratorio de Administración ejecuta SIM CORE, OPTIMIZER, SIM OPS y la evaluación combinada. Las ventanas de llegada que recibe Vecino las publica el municipio. Las herramientas de pronóstico siguen disponibles por consola. No se ha validado un pronóstico municipal con observaciones reales.
 
 ## 5. Política de datos
 
@@ -67,46 +60,25 @@ CRUZA distingue:
 
 Los datos simulados nunca se presentarán como observaciones reales.
 
-## 6. Arquitectura inicial
+## 6. Ejecución local
 
-Propuesta técnica:
-- Android nativo: Kotlin.
-- Interfaz Android: Jetpack Compose.
-- Backend: Python + FastAPI.
-- Base de datos: PostgreSQL + PostGIS.
-- Vecinos: aplicación web progresiva.
-- Administración: aplicación web.
+Se necesita Python 3.12, Node 22 o posterior y una base PostgreSQL vacía dedicada al proyecto con PostGIS habilitado. La cuenta de migraciones debe poder crear objetos en su esquema. Sobre una base existente, comprueba primero la copia y su restauración, el inventario de revisiones y la asignación de datos históricos por municipio.
 
-Las tecnologías propuestas se validarán mediante decisiones arquitectónicas documentadas.
+Configura en la raíz un archivo local a partir de `.env.example` sin sustituir un archivo existente. Define DB_HOST, DB_PORT, POSTGRES_DB, CRUZA_APP_USER, CRUZA_APP_PASSWORD, CRUZA_DRIVER_TOKEN_SECRET y CORS_ORIGINS con los valores de tu instalación. Usa al menos 32 bytes aleatorios para la firma JWT y declara los orígenes completos en una lista JSON. No incluyas credenciales en variables VITE.
 
-## 7. Alcance inicial
+Desde la raíz y con un entorno virtual activo, ejecuta en PowerShell.
 
-La primera versión se enfocará en:
-1. Aplicación del operador.
-2. Registro de ubicación del vehículo.
-3. Confirmación de sectores.
-4. Backend y almacenamiento.
-5. Plataforma vecinal.
-6. Simulación operacional.
-7. Predicción de ventanas.
-8. Notificaciones.
+```powershell
+python -m pip install -r services/api/requirements.txt
+Set-Location services/api
+python -m alembic heads
+python -m alembic upgrade head
+python -m scripts.provision_admin --name "<municipio>" --ubigeo "<seis-dígitos>" --username "<usuario>"
+python -m scripts.serve
+```
 
-La optimización avanzada de rutas queda como posible evolución y no sustituye el objetivo principal.
+La consola solicita la contraseña de forma interactiva. Abre [Administración](http://127.0.0.1:8000/api/v1/dashboard) y [OpenAPI](http://127.0.0.1:8000/docs). Las instrucciones de cada cliente están en [Conductor](apps/operator-android/README.md), [Administración](apps/admin-web/README.md) y [Vecino](apps/neighbor-pwa/README.md).
 
-## 8. Validación
+## 7. Validación
 
-Etapas:
-1. Simulación en laboratorio.
-2. Validación real en modo sombra.
-3. Piloto controlado con vecinos.
-4. Replicación en otros sectores y municipios.
-
-## 9. Estado
-
-Proyecto en fase de preparación técnica y desarrollo inicial.
-
-No se declara todavía precisión predictiva real ni implementación municipal.
-
----
-
-CRUZA | Proyecto de ingeniería y emprendimiento tecnológico.
+Consulta las pruebas reproducibles y límites en [el informe de integración](CRUZA_FINAL_COMPLETION_REPORT.md). La puesta en servicio requiere una API HTTPS configurada, firma móvil, verificación de campo en Android y validación de datos municipales.

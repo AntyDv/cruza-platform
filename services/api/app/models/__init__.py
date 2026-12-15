@@ -11,3 +11,5 @@ __all__.append('Vehicle')
 
 from app.models.scenario import SimScenario, DemandTruth, CollectionObservation
 from app.models.census_block_population import CensusBlockPopulation
+from app.models.driver import Driver, DriverSession, DriverVehicleAssignment
+from app.models.driver_shift import DriverShift, DriverShiftEvent

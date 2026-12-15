@@ -15,6 +15,7 @@ from app.core.database import Base
 
 
 class SourceRegistry(Base):
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     __tablename__ = "source_registry"
 
     __table_args__ = (

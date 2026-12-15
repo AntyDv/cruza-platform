@@ -1,0 +1,684 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "SF Pro Text", Inter, sans-serif;
+
+  color: #fff;
+
+  --blue: #3974f5;
+  --cyan: #20bfd5;
+  --glass: rgba(20, 27, 42, .76);
+  --glass-light: rgba(255,255,255,.12);
+  --glass-border: rgba(255,255,255,.20);
+  --muted: rgba(255,255,255,.62);
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  border: 0;
+  min-height: 100%;
+  display: block;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  background: #e9edf3;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; cursor: pointer; }
+
+button:focus-visible {
+  outline: 3px solid #76b9ff;
+  outline-offset: 3px;
+}
+
+.cruza-app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #e9edf3;
+}
+
+.cruza-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-control-zoom {
+  overflow: hidden;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 15px !important;
+  background: rgba(22,29,43,.75) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 28px rgba(0,0,0,.17) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 39px !important;
+  height: 39px !important;
+  line-height: 39px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: white !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255,255,255,.82) !important;
+  color: #667180 !important;
+  font-size: 9px !important;
+}
+
+.cruza-user-location-icon {
+  border: 0;
+  background: transparent;
+}
+
+.cruza-user-location-halo {
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(47, 112, 239, .3);
+  border-radius: 50%;
+  background: rgba(47, 112, 239, .16);
+  box-shadow: 0 0 0 4px rgba(47, 112, 239, .08);
+}
+
+.cruza-user-location-dot {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #3974f5, #20bfd5);
+  box-shadow: 0 2px 8px rgba(18, 60, 139, .42);
+}
+
+/* Cabecera de cristal */
+.floating-header {
+  position: absolute;
+  z-index: 500;
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  pointer-events: none;
+}
+
+.brand-panel,
+.header-actions { pointer-events: auto; }
+
+.brand-panel {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 18px 10px 11px;
+  border: 1px solid var(--glass-border);
+  border-radius: 19px;
+  background: var(--glass);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  box-shadow:
+    0 10px 35px rgba(0,0,0,.13),
+    inset 0 1px rgba(255,255,255,.16);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(255,255,255,.95);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-text strong {
+  color: white;
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -.05em;
+}
+
+.brand-text span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.api-status {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  color: rgba(255,255,255,.82);
+  background: rgba(20,27,42,.75);
+  backdrop-filter: blur(26px);
+  box-shadow: 0 8px 28px rgba(0,0,0,.13);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.api-connected { color: #8de5d3; }
+.api-disconnected { color: #c3ccda; }
+.api-error { color: #ffb6bc; }
+.api-spin { animation: spin 1s linear infinite; }
+
+.action-button {
+  min-height: 46px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  background: rgba(20,27,42,.75);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(26px);
+  box-shadow:
+    0 8px 28px rgba(0,0,0,.13),
+    inset 0 1px rgba(255,255,255,.12);
+  transition: transform .2s, background .2s;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  background: rgba(35,48,72,.88);
+}
+
+.alert-button.is-enabled {
+  border-color: rgba(85,146,255,.45);
+  color: #a9c8ff;
+}
+
+.locate-button {
+  background: linear-gradient(
+    115deg,
+    rgba(47,96,226,.94),
+    rgba(25,166,193,.94)
+  );
+  border-color: rgba(255,255,255,.3);
+}
+
+.locate-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+/* Panel flotante Vision Pro */
+.truck-panel {
+  position: absolute;
+  z-index: 400;
+  left: 24px;
+  bottom: 25px;
+  width: min(445px, calc(100vw - 48px));
+  padding: 23px;
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  color: white;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(45,54,72,.80),
+      rgba(13,20,34,.84)
+    );
+  backdrop-filter: blur(38px) saturate(155%);
+  -webkit-backdrop-filter: blur(38px) saturate(155%);
+  box-shadow:
+    0 22px 65px rgba(0,0,0,.24),
+    inset 0 1px rgba(255,255,255,.20),
+    inset 0 -1px rgba(255,255,255,.04);
+}
+
+.panel-topline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.truck-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 16px;
+  color: white;
+  background: linear-gradient(135deg,#3974f5,#20bfd5);
+  box-shadow: 0 5px 20px rgba(40,111,242,.25);
+}
+
+.truck-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.truck-heading span {
+  color: rgba(255,255,255,.55);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.truck-heading strong {
+  color: white;
+  font-size: 15px;
+  letter-spacing: -.025em;
+}
+
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 99px;
+  color: rgba(255,255,255,.78);
+  background: rgba(255,255,255,.09);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #aab6c8;
+}
+
+.panel-divider {
+  height: 1px;
+  margin: 18px 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.19),
+    transparent
+  );
+}
+
+.truck-status {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.status-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  color: #9bbcff;
+  background: rgba(67,116,218,.19);
+}
+
+.status-copy { min-width: 0; }
+
+.status-copy strong {
+  display: block;
+  margin: 2px 0 6px;
+  color: white;
+  font-size: 13px;
+}
+
+.status-copy p {
+  margin: 0;
+  color: rgba(255,255,255,.62);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.arrival-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-top: 15px;
+}
+
+.arrival-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arrival-info span {
+  color: rgba(255,255,255,.48);
+  font-size: 10px;
+}
+
+.arrival-info strong {
+  color: rgba(255,255,255,.92);
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.notification-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px;
+  color: white;
+  background: rgba(255,255,255,.08);
+  text-align: left;
+  transition: background .2s;
+}
+
+.notification-toggle:hover {
+  background: rgba(255,255,255,.13);
+}
+
+.notification-active {
+  border-color: rgba(80,139,255,.42);
+  background: rgba(55,105,216,.20);
+}
+
+.notification-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 12px;
+  color: #9dbdff;
+  background: rgba(255,255,255,.10);
+}
+
+.notification-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notification-copy strong {
+  font-size: 12px;
+}
+
+.notification-copy small {
+  color: rgba(255,255,255,.57);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.switch {
+  width: 40px;
+  height: 23px;
+  padding: 3px;
+  flex-shrink: 0;
+  border-radius: 99px;
+  background: rgba(255,255,255,.23);
+  transition: background .2s;
+}
+
+.switch span {
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+  transition: transform .2s;
+}
+
+.switch-on { background: #3677f5; }
+.switch-on span { transform: translateX(17px); }
+
+.panel-footnote {
+  margin: 11px 2px 0;
+  color: rgba(255,255,255,.43);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.location-indicator {
+  position: absolute;
+  z-index: 400;
+  right: 82px;
+  bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  color: white;
+  background: rgba(20,27,42,.76);
+  backdrop-filter: blur(25px);
+  font-size: 11px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.15);
+}
+
+.location-indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3983ff;
+  box-shadow: 0 0 12px #3983ff;
+}
+
+.location-toast {
+  position: absolute;
+  z-index: 600;
+  top: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: calc(100vw - 30px);
+  padding: 13px 17px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  color: white;
+  background: rgba(19,27,42,.88);
+  backdrop-filter: blur(25px);
+  box-shadow: 0 10px 35px rgba(0,0,0,.2);
+  font-size: 11px;
+}
+
+.location-toast button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: white;
+}
+
+.spin { animation: spin 1s linear infinite; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Adaptacion movil */
+@media (max-width: 700px) {
+  .floating-header {
+    top: max(10px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    gap: 7px;
+  }
+
+  .brand-panel {
+    gap: 7px;
+    padding: 7px 10px 7px 7px;
+    border-radius: 15px;
+  }
+
+  .brand-logo {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brand-text strong { font-size: 16px; }
+  .brand-text span { font-size: 9px; }
+
+  .header-actions { gap: 6px; }
+
+  .api-status {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    min-height: 34px;
+    gap: 4px;
+    padding: 0 7px;
+    border-radius: 11px;
+    font-size: 8px;
+  }
+
+  .api-status svg { width: 13px; height: 13px; }
+
+  .action-button {
+    width: 43px;
+    height: 43px;
+    min-height: 43px;
+    padding: 0;
+    border-radius: 14px;
+  }
+
+  .action-button span { display: none; }
+
+  .truck-panel {
+    left: 10px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: calc(100% - 20px);
+    padding: 17px;
+    border-radius: 22px;
+  }
+
+  .truck-icon {
+    width: 41px;
+    height: 41px;
+  }
+
+  .truck-heading strong { font-size: 13px; }
+  .truck-heading span { font-size: 8px; }
+
+  .connection-status {
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+
+  .panel-divider { margin: 13px 0; }
+
+  .status-copy p { font-size: 10px; }
+
+  .arrival-info { padding-top: 11px; }
+
+  .notification-toggle { padding: 10px; }
+
+  .panel-footnote { font-size: 8px; }
+
+  .location-indicator {
+    top: 67px;
+    left: 10px;
+    right: auto;
+    bottom: auto;
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+
+  .location-toast {
+    top: 106px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    max-width: none;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .brand-text span { display: none; }
+  .truck-panel { padding: 14px; }
+  .connection-status { font-size: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+.truck-panel {max-height: min(72dvh, 690px);overflow:auto;overscroll-behavior:contain;z-index: 550}
+.service{display:grid;gap:12px;padding:14px 0;font-size:14px;line-height:1.55}
+.service label{display:grid;gap:4px}
+.service select{width:100%;min-width:0;min-height:43px;color:#142e44;background:#f8fcff;border-radius:10px;padding:9px;font:inherit}
+.service article,.service .bulletin{padding:12px;background:#102738aa;border-radius:12px;overflow-wrap:anywhere}
+.service .bulletin{border-left:3px solid #6cf7c1}
+.service button{color:white;background:#183a51;min-height:44px}
+@media(max-width:600px){.truck-panel{max-height:59dvh}.service select{font-size:16px}}
+
+/* Keep the location pin, zoom controls and Esri attribution outside the sheet. */
+.cruza-app .cruza-map {position:absolute;z-index:1}
+.truck-panel {background:#102137f7}
+.truck-heading strong {font-size:17px}
+.truck-heading span,.panel-footnote,.brand-text span,.notification-copy small {font-size:12px;line-height:1.5;color:#c7d6e9}
+.service .action-button {width:100%;padding-inline:12px;border-radius:12px}
+.service article {background:#1a344f}
+.service article strong {color:#81e7ff;font-size:16px}
+.service article p {margin:6px 0}
+.service :focus-visible {outline:3px solid #79deff;outline-offset:2px}
+.service label {min-width:0}
+.service [role=status]:empty {display:none}
+@media(max-width:760px){
+ .cruza-app .cruza-map{height:42dvh;bottom:auto}
+ .truck-panel{left:0;bottom:0;width:100%;height:58dvh;max-height:58dvh;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border-radius:0;border:0}
+ .location-indicator {display:none}
+ .location-toast{top:94px;font-size:12px;line-height:1.4;max-width:calc(100% - 75px)}
+ .floating-header .brand-text span{display:none}
+ .api-status{font-size:11px}
+ .leaflet-control-zoom a {width:32px!important;height:32px!important;line-height:32px!important}
+}
+@media(max-height:530px) and (max-width:760px){
+ .cruza-app .cruza-map{height:50dvh}
+ .truck-panel{height:50dvh}
+ .api-status,.leaflet-control-zoom{display:none}
+}

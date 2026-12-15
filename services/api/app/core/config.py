@@ -21,6 +21,13 @@ class Settings(BaseSettings):
     app_env: str = "development"
 
     api_v1_prefix: str = "/api/v1"
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://localhost",
+        "capacitor://localhost",
+        "http://localhost",
+    ]
 
     db_host: str = "127.0.0.1"
     db_port: int = 55432
@@ -28,6 +35,7 @@ class Settings(BaseSettings):
     postgres_db: str = "cruza_dev"
     cruza_app_user: str = "cruza_app"
     cruza_app_password: SecretStr
+    cruza_driver_token_secret: SecretStr = SecretStr("")
 
     @property
     def database_url(self) -> URL:

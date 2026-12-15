@@ -8,7 +8,10 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
-from contracts import GENERATOR_VERSION, validate_scenario, ScenarioValidationError
+if __package__:
+    from .contracts import GENERATOR_VERSION, validate_scenario, ScenarioValidationError
+else:
+    from contracts import GENERATOR_VERSION, validate_scenario, ScenarioValidationError
 
 QUANTUM = Decimal("0.000001")
 

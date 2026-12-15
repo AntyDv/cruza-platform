@@ -4,9 +4,9 @@ from pathlib import Path
 import sys
 
 MODULE_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(MODULE_ROOT))
+sys.path.insert(0, str(MODULE_ROOT.parents[1]))
 
-from contracts import validate_scenario, ScenarioValidationError
+from tools.cruza_sim_ops.contracts import validate_scenario, ScenarioValidationError
 
 
 def evidence():
@@ -24,7 +24,7 @@ def evidence():
 class TestIndependentStopEvidence(unittest.TestCase):
     def _base(self):
         # Reuse the canonical SIM OPS fixture from the existing test module.
-        from test_sim_ops import valid_config
+        from tools.cruza_sim_ops.tests.test_sim_ops import valid_config
         return valid_config()
 
     def test_rejects_unapproved_forecast_demand_evidence(self):

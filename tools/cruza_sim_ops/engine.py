@@ -10,7 +10,10 @@ from typing import Any
 
 import simpy
 
-from contracts import GENERATOR_VERSION, validate_scenario
+if __package__:
+    from .contracts import GENERATOR_VERSION, validate_scenario
+else:
+    from contracts import GENERATOR_VERSION, validate_scenario
 
 
 Q = Decimal("0.000001")

@@ -8,10 +8,10 @@ from pathlib import Path
 import json
 
 MODULE_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(MODULE_ROOT))
+sys.path.insert(0, str(MODULE_ROOT.parents[1]))
 
-from contracts import validate_scenario, ScenarioValidationError
-from generator import build_rows, run_scenario
+from tools.cruza_sim_core.contracts import validate_scenario, ScenarioValidationError
+from tools.cruza_sim_core.generator import build_rows, run_scenario
 
 
 def evidence(value_min, value_max):

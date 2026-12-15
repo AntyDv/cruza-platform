@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     width="512" height="512"
+     fill="none">
+  <defs>
+    <linearGradient id="cruza-main" x1="65" y1="90" x2="455" y2="430"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3869F5"/>
+      <stop offset=".48" stop-color="#237DDB"/>
+      <stop offset="1" stop-color="#18C3D1"/>
+    </linearGradient>
+    <linearGradient id="cruza-check" x1="170" y1="370" x2="450" y2="150"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2446C4"/>
+      <stop offset=".55" stop-color="#3475EA"/>
+      <stop offset="1" stop-color="#8BE4EC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- C exterior -->
+  <path d="
+    M255 69
+    C151 69 67 153 67 256
+    C67 359 151 443 255 443
+    C322 443 382 407 418 349
+    L354 302
+    C333 341 296 365 255 365
+    C194 365 145 317 145 256
+    C145 195 194 147 255 147
+    C294 147 329 168 350 201
+    L413 156
+    C377 102 319 69 255 69Z"
+    fill="url(#cruza-main)"
+    stroke="#80DCEB"
+    stroke-width="3"/>
+
+  <!-- Cinta superior -->
+  <path d="
+    M330 70
+    H453
+    V146
+    H400
+    L352 194
+    L300 142
+    Z"
+    fill="url(#cruza-main)"
+    stroke="#80DCEB"
+    stroke-width="2"/>
+
+  <!-- Cinta diagonal -->
+  <path d="
+    M195 264
+    L264 333
+    L442 153
+    L492 203
+    L264 431
+    L145 312
+    Z"
+    fill="url(#cruza-check)"
+    stroke="#8BE4EC"
+    stroke-width="2"/>
+
+  <!-- Barra inferior -->
+  <path d="
+    M310 365
+    H453
+    V443
+    H255
+    L310 365Z"
+    fill="url(#cruza-main)"
+    stroke="#80DCEB"
+    stroke-width="2"/>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CRUZA Conductor</string>
+    <string name="title_activity_main">CRUZA Conductor</string>
+    <string name="package_name">pe.cruza.conductor</string>
+    <string name="custom_url_scheme">pe.cruza.conductor</string>
+</resources>
