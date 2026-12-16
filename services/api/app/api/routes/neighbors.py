@@ -60,7 +60,7 @@ async def service(id: UUID, db: Database):
         CASE WHEN count(*)=count(done.event_id) THEN 'SERVED'
           WHEN h.status='FINISHED' THEN 'ENDED'
           WHEN h.status='ACTIVE' THEN 'IN_PROGRESS'
-          WHEN h.status='PAUSED' THEN 'PAUSED' ELSE 'SCHEDULED' END AS status,
+          WHEN h.status='PAUSED' THEN 'PAUSED' WHEN c.ends_at<=now() THEN 'UNCONFIRMED' ELSE 'SCHEDULED' END AS status,
         CASE WHEN w.latest>now() AND h.finished_at IS NULL AND count(*)>count(done.event_id)
         THEN json_build_object('earliest',w.earliest,'latest',w.latest,'data_class','OFFICIAL_ESTIMATED') END AS estimate
         FROM service_calendar c JOIN route_stops s ON s.route_id=c.route_id
@@ -77,7 +77,7 @@ async def service(id: UUID, db: Database):
     notices = await rows(
         db,
         """SELECT id,message,published_at,expires_at FROM public_notices
-        WHERE sector_id=:id AND expires_at>now() ORDER BY published_at DESC LIMIT 20""",
+        WHERE sector_id=:id AND expires_at>now() AND withdrawn_at IS NULL ORDER BY published_at DESC LIMIT 20""",
         id=id,
     )
     return dict(**sector, services=services, notices=notices)

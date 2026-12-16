@@ -28,6 +28,7 @@ interface Data {
 }
 const names: Record<string, string> = {
   SERVED: 'Sector atendido',
+  UNCONFIRMED: 'Horario transcurrido sin confirmación',
   SCHEDULED: 'Programado',
   IN_PROGRESS: 'En recorrido',
   PAUSED: 'En pausa',
@@ -215,7 +216,9 @@ export function Service({ point, alerts }: { point: Coordinates | null; alerts: 
                   {format(s.estimate.latest)}
                 </p>
               ) : (
-                s.status !== 'SERVED' && <p>Sin ventana de llegada confirmada.</p>
+                ['SCHEDULED', 'IN_PROGRESS', 'PAUSED'].includes(s.status) && (
+                  <p>Sin ventana de llegada confirmada.</p>
+                )
               )}
             </article>
           ))}

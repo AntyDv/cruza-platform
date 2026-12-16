@@ -369,7 +369,12 @@ async def new_route(payload: Route, db: Database, user: Staff):
 async def calendar(db: Database, user: Staff):
     return await rows(
         db,
-        """SELECT c.*,v.code,r.name FROM service_calendar c
+        """SELECT c.*,v.code,r.name,h.status AS shift_status,
+        COALESCE((SELECT json_agg(json_build_object('sector',s.name,
+          'earliest',w.earliest,'latest',w.latest) ORDER BY w.earliest,s.name)
+          FROM service_windows w JOIN sectors s ON s.id=w.sector_id
+          WHERE s.tenant_id=c.tenant_id AND w.service_id=c.id),'[]') AS windows
+        FROM service_calendar c LEFT JOIN driver_shifts h ON h.service_id=c.id AND h.tenant_id=c.tenant_id
         JOIN vehicles v ON c.vehicle_id=v.id JOIN service_routes r ON r.id=c.route_id
         WHERE c.tenant_id=:t ORDER BY starts_at DESC LIMIT 250""",
         t=user.tenant_id,
@@ -424,7 +429,9 @@ async def cancel(id: UUID, db: Database, user: Staff):
 
 @router.put("/admin/calendar/{id}/estimate")
 async def estimate(id: UUID, payload: Window, db: Database, user: Staff):
-    if payload.earliest >= payload.latest:
+    if payload.earliest >= payload.latest or payload.latest <= datetime.now(
+        timezone.utc
+    ):
         raise HTTPException(422, "Ventana inválida")
     return await save(
         db,
@@ -433,6 +440,7 @@ async def estimate(id: UUID, payload: Window, db: Database, user: Staff):
         JOIN route_stops s ON s.route_id=c.route_id JOIN collection_points p ON p.id=s.point_id
         WHERE c.tenant_id=:t AND c.id=:id AND p.sector_id=:sector_id AND NOT c.cancelled
         AND c.starts_at<=:earliest AND c.ends_at>=:latest
+        AND NOT EXISTS(SELECT 1 FROM driver_shifts h WHERE h.service_id=c.id AND h.finished_at IS NOT NULL)
         ON CONFLICT(service_id,sector_id) DO UPDATE SET earliest=:earliest,latest=:latest
         RETURNING sector_id,earliest,latest""",
         id=id,
@@ -451,6 +459,32 @@ async def notify(payload: Notice, db: Database, user: Staff):
         SELECT id,:message,:expires_at FROM sectors WHERE id=:sector_id AND tenant_id=:t RETURNING id,message""",
         t=user.tenant_id,
         **payload.model_dump(),
+    )
+
+
+@router.get("/admin/notices")
+async def notices(db: Database, user: Staff):
+    return await rows(
+        db,
+        """
+        SELECT n.id,n.message,n.published_at,n.expires_at,s.name AS sector
+        FROM public_notices n JOIN sectors s ON n.sector_id=s.id
+        WHERE s.tenant_id=:t AND n.withdrawn_at IS NULL AND n.expires_at>now()
+        ORDER BY n.expires_at,n.id""",
+        t=user.tenant_id,
+    )
+
+
+@router.post("/admin/notices/{id}/withdraw")
+async def withdraw(id: UUID, db: Database, user: Staff):
+    return await save(
+        db,
+        """
+        UPDATE public_notices AS n SET withdrawn_at=COALESCE(n.withdrawn_at,now())
+        FROM sectors s WHERE s.id=n.sector_id AND s.tenant_id=:t AND n.id=:id
+        RETURNING n.id,n.withdrawn_at""",
+        t=user.tenant_id,
+        id=id,
     )
 
 

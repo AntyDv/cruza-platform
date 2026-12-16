@@ -1,11 +1,21 @@
 import React from 'react';
 import { AlertTriangle, Navigation, MapPin, RefreshCw } from 'lucide-react';
-import type { DriverProfile, GpsState, ShiftState, TabType, Vehicle, PendingIncident } from '../types';
+import type {
+  Stop,
+  DriverProfile,
+  GpsState,
+  ShiftState,
+  TabType,
+  Vehicle,
+  PendingIncident,
+} from '../types';
 import { ShiftCard } from '../components/ShiftCard';
 import { GpsCard } from '../components/GpsCard';
 import { EmptyState } from '../components/EmptyState';
 
 interface JornadaScreenProps {
+  stops: Stop[] | null;
+  online: boolean;
   shiftState: ShiftState;
   startTime: number | null;
   driver: DriverProfile;
@@ -24,6 +34,8 @@ interface JornadaScreenProps {
 
 export const JornadaScreen: React.FC<JornadaScreenProps> = ({
   shiftState,
+  stops,
+  online,
   startTime,
   driver,
   vehicle,
@@ -192,18 +204,35 @@ export const JornadaScreen: React.FC<JornadaScreenProps> = ({
         </button>
       </div>
 
-      {/* 4. Active Route & Assignment State */}
-      <div style={{ marginTop: '4px' }}>
-        <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>
-          Asignación de Ruta y Recolección
-        </h3>
-        <EmptyState
-          title="Sin Ruta ni Paradas Asignadas"
-          description="No existe una hoja de ruta ni secuencia de paradas asignadas por la central. El sistema mostrará la información tan pronto como se publique en el servidor."
-          actionLabel="Verificar Diagnóstico API"
-          onAction={() => onNavigateTab('mas')}
-        />
-      </div>
+      {(shiftState === 'ACTIVE' || shiftState === 'PAUSED') && (
+        <section aria-label="Ruta de la jornada">
+          {stops && stops.length > 0 ? (
+            <button
+              type="button"
+              className="glass-card"
+              onClick={() => onNavigateTab('ruta')}
+              style={{ width: '100%', padding: 16, color: 'white', textAlign: 'left' }}
+            >
+              <strong>{stops[0].route}</strong>
+              <p>
+                {stops.length === 1 ? '1 parada programada' : stops.length + ' paradas programadas'}
+              </p>
+              <span style={{ color: 'var(--accent-cyan)' }}>Ver recorrido</span>
+            </button>
+          ) : stops ? (
+            <EmptyState
+              title="Jornada sin ruta programada"
+              description="No hay paradas asociadas a esta jornada. Consulta la programación con la central."
+            />
+          ) : (
+            <p role="status">
+              {online
+                ? 'Consultando paradas de la jornada…'
+                : 'Sin conexión y sin ruta disponible en este equipo.'}
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 };

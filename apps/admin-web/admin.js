@@ -419,11 +419,12 @@ async function render() {
         return post('/admin/routes', { name, point_ids: chosen.map(([id]) => id) });
       });
     } else if (view === 'Calendario') {
-      const [sectors, fleet, routes, calendar] = await Promise.all([
+      const [sectors, fleet, routes, calendar, notices] = await Promise.all([
         api(territory),
         api('/vehicles?limit=100'),
         api('/admin/routes'),
         api('/admin/calendar'),
+        api('/admin/notices'),
       ]);
       const sector = () =>
         select(
@@ -431,12 +432,18 @@ async function render() {
           'Sector',
           sectors.map((s) => [s.id, s.name]),
         );
-      const service = () =>
+      const service = (forCancel = false) =>
         select(
           'id',
           'Servicio',
           calendar
-            .filter((c) => !c.cancelled)
+            .filter(
+              (c) =>
+                !c.cancelled &&
+                (forCancel
+                  ? !c.shift_status
+                  : c.shift_status !== 'FINISHED' && Date.parse(c.ends_at) > Date.now()),
+            )
             .map((c) => [c.id, c.name + ' · ' + c.code + ' · ' + date(c.starts_at)]),
         );
       mount(
@@ -448,7 +455,11 @@ async function render() {
             c.code,
             date(c.starts_at),
             date(c.ends_at),
-            c.cancelled ? 'Cancelado' : 'Programado',
+            c.cancelled
+              ? 'Cancelado'
+              : { ACTIVE: 'En recorrido', PAUSED: 'En pausa', FINISHED: 'Finalizado' }[
+                  c.shift_status
+                ] || (Date.parse(c.ends_at) <= Date.now() ? 'Sin confirmación' : 'Programado'),
           ]),
         ) +
           form(
@@ -482,7 +493,33 @@ async function render() {
               input('expires_at', 'Vigente hasta', 'datetime-local'),
             'Publicar aviso',
           ) +
-          form('cancel', 'Cancelar servicio sin iniciar', service(), 'Cancelar servicio'),
+          table(
+            'Ventanas publicadas',
+            ['Ruta', 'Sector', 'Desde', 'Hasta'],
+            calendar
+              .filter((c) => !c.cancelled)
+              .flatMap((c) =>
+                c.windows.map((w) => [c.name, w.sector, date(w.earliest), date(w.latest)]),
+              ),
+          ) +
+          table(
+            'Avisos vigentes',
+            ['Sector', 'Mensaje', 'Hasta'],
+            notices.map((n) => [n.sector, n.message, date(n.expires_at)]),
+          ) +
+          (notices.length
+            ? form(
+                'withdraw',
+                'Retirar aviso',
+                select(
+                  'id',
+                  'Aviso vigente',
+                  notices.map((n) => [n.id, n.sector + ' · ' + n.message]),
+                ),
+                'Retirar publicación',
+              )
+            : '') +
+          form('cancel', 'Cancelar servicio sin iniciar', service(true), 'Cancelar servicio'),
       );
       hook('calendar', (d) =>
         post('/admin/calendar', { ...d, starts_at: iso(d.starts_at), ends_at: iso(d.ends_at) }),
@@ -495,6 +532,7 @@ async function render() {
         }),
       );
       hook('notice', (d) => post('/admin/notices', { ...d, expires_at: iso(d.expires_at) }));
+      hook('withdraw', ({ id }) => post('/admin/notices/' + id + '/withdraw', {}));
       hook('cancel', ({ id }) => post('/admin/calendar/' + id + '/cancel', {}));
     } else if (view === 'Incidencias') {
       const incidents = await api('/admin/incidents');

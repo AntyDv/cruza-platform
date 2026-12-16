@@ -86,6 +86,12 @@ def test_field_to_municipality_and_public(tmp_path, monkeypatch):
         api("/admin/shifts", reader)
         api("/admin/users", reader, code=403)
         api(
+            "/admin/notices/00000000-0000-0000-0000-000000000001/withdraw",
+            reader,
+            {},
+            403,
+        )
+        api(
             "/admin/users",
             reader,
             dict(username="reviewer2", password=password, role="ADMIN"),
@@ -164,6 +170,16 @@ def test_field_to_municipality_and_public(tmp_path, monkeypatch):
         )
         assert api("/public/locate", data=dict(latitude=1, longitude=1)) == []
         pub = "/public/sectors/" + sector + "/service"
+        bulletin = api("/admin/notices", a)[0]
+        assert api("/admin/calendar", a)[0]["windows"][0]["sector"] == "Sector QA"
+        assert api(pub)["notices"][0]["id"] == bulletin["id"]
+        assert not api("/admin/notices", b)
+        withdraw = "/admin/notices/" + bulletin["id"] + "/withdraw"
+        api(withdraw, b, {}, 404)
+        result = api(withdraw, a, {})
+        assert api(withdraw, a, {}) == result
+        assert not api(pub)["notices"]
+        assert not api("/admin/notices", a)
         assert api(pub)["services"][0]["estimate"]["data_class"] == "OFFICIAL_ESTIMATED"
         token = api(
             "/auth/driver/login", data=dict(username="test-driver", password=password)

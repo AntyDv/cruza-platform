@@ -19,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "services" / "api"))
 sys.path.insert(0, str(ROOT))
-origins = ["http://127.0.0.1:58009", "http://127.0.0.1:58010"]
+origins = ["http://127.0.0.1:58009", "http://127.0.0.1:58010", "https://localhost"]
 os.environ["CORS_ORIGINS"] = json.dumps(origins)
 
 from app.core.config import settings
@@ -234,15 +234,19 @@ def exercise(browser):
     )
     driver.goto(origins[0])
     login(driver, "qa-driver")
-    driver.get_by_text("INICIAR JORNADA", exact=True).click()
+    with driver.expect_response(lambda r: r.url.endswith("/stops")) as cached:
+        driver.get_by_text("INICIAR JORNADA", exact=True).click()
+    assert cached.value.status == 200
+    driver.get_by_text("1 parada programada", exact=True).wait_for()
     driver.get_by_text("Pausar", exact=True).wait_for()
     admin.get_by_role("button", name="Jornadas", exact=True).click()
     admin.get_by_text("Campo QA").wait_for()
     capture(admin, "admin")
     capture(driver, "driver")
+    driver.context.set_offline(True)
+    driver.get_by_text("Sin red", exact=True).wait_for()
     driver.locator("nav").get_by_text("Ruta", exact=True).click()
     driver.get_by_text("Confirmar parada").wait_for()
-    driver.context.set_offline(True)
     driver.context.set_geolocation(
         {"longitude": -74.501, "latitude": -13.501, "accuracy": 5}
     )
@@ -306,6 +310,15 @@ def exercise(browser):
             break
         driver.wait_for_timeout(250)
     assert call("admin/shifts")[0]["status"] == "FINISHED"
+    admin.get_by_role("button", name="Calendario").click()
+    admin.get_by_role("cell", name="Aviso integral QA").wait_for()
+    admin.locator("#withdraw select").select_option(index=1)
+    admin.get_by_role("button", name="Retirar publicación").click()
+    admin.get_by_text("Operación confirmada.").wait_for()
+    neighbor.get_by_text("Actualizar", exact=True).click()
+    expect(neighbor.get_by_text("Aviso integral QA")).to_have_count(0)
+    neighbor.get_by_text("Sector atendido", exact=True).wait_for()
+    print("PASS municipal withdrawal propagated to the public view", flush=True)
     admin.get_by_role("button", name="Cerrar sesión").click()
     admin.locator("#login").wait_for()
     expect(admin.locator("#work")).to_be_empty()

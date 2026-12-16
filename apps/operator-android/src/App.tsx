@@ -18,6 +18,7 @@ import type {
   DriverShift,
   PendingIncident,
   ShiftState,
+  Stop,
   TabType,
   Vehicle,
 } from './types';
@@ -200,6 +201,30 @@ export function App() {
     refreshQueueState,
     tracking,
   ]);
+
+  const [issuedRoute, setIssuedRoute] = useState<{ key: string; stops: Stop[] } | null>(null);
+  const routeKey = driver.id && activeShift?.id ? 'stops:' + driver.id + ':' + activeShift.id : null;
+  useEffect(() => {
+    const id = activeShift?.id;
+    if (!id || !routeKey || loginRequired) return;
+    let live = true;
+    async function loadIssuedRoute(shiftId: string, key: string) {
+      const cached = await secureStore.get<Stop[]>(key);
+      if (!live) return;
+      if (cached) setIssuedRoute({ key, stops: cached });
+      if (!networkState.connected) return;
+      const stops = await apiClient.getStops(shiftId);
+      if (!live) return;
+      await secureStore.set(key, stops);
+      if (live) setIssuedRoute({ key, stops });
+    }
+    void loadIssuedRoute(id, routeKey).catch(() => {
+      if (live) setOperationError('No se pudo actualizar la ruta. Abre Ruta al recuperar la red.');
+    });
+    return () => {
+      live = false;
+    };
+  }, [activeShift?.id, routeKey, loginRequired, networkState.connected]);
 
   const syncPendingEvents = useCallback(async () => {
     if (loginRequired || !networkState.connected || !driver.id || syncInProgress.current) return;
@@ -541,6 +566,8 @@ export function App() {
             )}
             {!closing && activeTab === 'jornada' && (
               <JornadaScreen
+                stops={issuedRoute?.key === routeKey ? issuedRoute.stops : null}
+                online={networkState.connected}
                 shiftState={shiftState}
                 startTime={startTime}
                 driver={driver}

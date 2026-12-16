@@ -48,7 +48,11 @@ export const RutaScreen: React.FC<RutaScreenProps> = ({
       );
       setStops(cache ?? []);
       if (!online) {
-        setMessage('Sin conexión. Mostrando la última ruta guardada.');
+        setMessage(
+          cache
+            ? 'Sin conexión. Mostrando la última ruta guardada.'
+            : 'Sin conexión y sin ruta guardada. Reconecta para descargarla.',
+        );
         return;
       }
       const [recent, items] = await Promise.all([
